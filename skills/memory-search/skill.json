@@ -1,0 +1,88 @@
+{
+  "name": "memory-search",
+  "version": "1.0.0",
+  "description": "Search through past WhatsApp group conversations stored in local memory",
+  "author": "OpenClaw Bot",
+  "type": "custom",
+  "category": "memory",
+  "allowedOperations": [
+    "search",
+    "query",
+    "get",
+    "list",
+    "find"
+  ],
+  "blockedOperations": [
+    "write",
+    "update",
+    "delete",
+    "modify",
+    "create"
+  ],
+  "inputs": [
+    {
+      "name": "query",
+      "type": "string",
+      "required": true,
+      "description": "Search query (text or semantic)"
+    },
+    {
+      "name": "maxResults",
+      "type": "number",
+      "required": false,
+      "default": 20,
+      "description": "Maximum number of results to return"
+    },
+    {
+      "name": "groupId",
+      "type": "string",
+      "required": false,
+      "description": "Filter by specific WhatsApp group ID"
+    },
+    {
+      "name": "startDate",
+      "type": "string",
+      "required": false,
+      "description": "Start date (ISO format)"
+    },
+    {
+      "name": "endDate",
+      "type": "string",
+      "required": false,
+      "description": "End date (ISO format)"
+    },
+    {
+      "name": "searchType",
+      "type": "string",
+      "required": false,
+      "default": "semantic",
+      "enum": ["semantic", "fulltext", "keyword"],
+      "description": "Type of search to perform"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "results",
+      "type": "array",
+      "description": "Array of matching messages"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "description": "Number of results found"
+    }
+  ],
+  "permissions": {
+    "fileSystemRead": ["~/.openclaw/memory/"],
+    "fileSystemWrite": [],
+    "networkAccess": false,
+    "apiAccess": []
+  },
+  "config": {
+    "memoryPath": "~/.openclaw/memory",
+    "indexType": "sqlite-fts5",
+    "enableSemanticSearch": true,
+    "maxResults": 20,
+    "searchDepthDays": 90
+  }
+}

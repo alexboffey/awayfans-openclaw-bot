@@ -1,0 +1,68 @@
+# Environment and Secrets
+.env
+.env.local
+.env.*.local
+
+# Credentials (never commit these!)
+credentials/
+*.pem
+*.key
+*.json.backup
+
+# Runtime data
+~/.openclaw/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Logs
+logs/
+*.log
+audit.log
+security-violations.log
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# WhatsApp session
+whatsapp-session/
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Memory/Database
+memory/
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Backups
+*.backup
+*.bak
+
+# Testing
+coverage/
+.nyc_output/
+
+# Build artifacts
+dist/
+build/

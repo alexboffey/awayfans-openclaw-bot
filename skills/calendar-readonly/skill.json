@@ -1,0 +1,90 @@
+{
+  "name": "calendar-readonly",
+  "version": "1.0.0",
+  "description": "Read-only access to Google Calendar - can view events, but CANNOT create or modify",
+  "author": "OpenClaw Bot",
+  "type": "custom",
+  "category": "calendar",
+  "allowedOperations": [
+    "read",
+    "get",
+    "list",
+    "search",
+    "fetch"
+  ],
+  "blockedOperations": [
+    "create",
+    "update",
+    "delete",
+    "modify",
+    "insert",
+    "patch",
+    "respond"
+  ],
+  "requiredScopes": [
+    "https://www.googleapis.com/auth/calendar.events.readonly"
+  ],
+  "inputs": [
+    {
+      "name": "operation",
+      "type": "string",
+      "required": true,
+      "enum": ["list", "get", "search"],
+      "description": "Operation to perform"
+    },
+    {
+      "name": "eventId",
+      "type": "string",
+      "required": false,
+      "description": "Specific event ID to retrieve"
+    },
+    {
+      "name": "timeMin",
+      "type": "string",
+      "required": false,
+      "description": "Start time (ISO 8601 format)"
+    },
+    {
+      "name": "timeMax",
+      "type": "string",
+      "required": false,
+      "description": "End time (ISO 8601 format)"
+    },
+    {
+      "name": "maxResults",
+      "type": "number",
+      "required": false,
+      "default": 100,
+      "description": "Maximum number of results"
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "required": false,
+      "description": "Search query"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "events",
+      "type": "array",
+      "description": "Array of calendar events"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "description": "Number of events returned"
+    }
+  ],
+  "permissions": {
+    "fileSystemRead": ["~/.openclaw/credentials/calendar-token.json"],
+    "fileSystemWrite": ["~/.openclaw/credentials/calendar-token.json"],
+    "networkAccess": ["https://www.googleapis.com/calendar"],
+    "apiAccess": ["calendar.events.readonly"]
+  },
+  "security": {
+    "readOnlyMode": true,
+    "validateScopes": true,
+    "logAllOperations": true
+  }
+}

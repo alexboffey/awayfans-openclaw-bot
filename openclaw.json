@@ -1,0 +1,174 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openclaw/openclaw/main/schema/openclaw.schema.json",
+  "version": "1.0.0",
+  "name": "AwayFans WhatsApp Gateway",
+  "description": "Local AI gateway with WhatsApp interface and read-only Google integrations",
+
+  "ai": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-5-20250929",
+    "temperature": 0.7,
+    "maxTokens": 4096,
+    "systemPrompt": "You are a helpful AI assistant with read-only access to Gmail, Calendar, and Instagram. You can search the web and recall past conversations. You CANNOT send emails, create calendar events, post to Instagram, or perform any write operations."
+  },
+
+  "channels": [
+    {
+      "type": "whatsapp",
+      "name": "primary-whatsapp",
+      "enabled": true,
+      "config": {
+        "sessionPath": "~/.openclaw/whatsapp-session",
+        "qrTimeout": 60000,
+        "historyLimit": 150,
+        "allowedGroups": [
+          {
+            "id": "PLACEHOLDER_GROUP_ID_1",
+            "name": "Family Group",
+            "description": "Replace with actual WhatsApp group ID"
+          },
+          {
+            "id": "PLACEHOLDER_GROUP_ID_2",
+            "name": "Work Team",
+            "description": "Replace with actual WhatsApp group ID"
+          }
+        ],
+        "allowedContacts": [
+          {
+            "id": "PLACEHOLDER_CONTACT_ID",
+            "name": "Personal Account",
+            "description": "Your personal WhatsApp number"
+          }
+        ],
+        "groupWhitelistMode": true,
+        "rejectUnknownGroups": true,
+        "mentionTriggerOnly": false,
+        "responseDelay": 1000
+      }
+    }
+  ],
+
+  "integrations": [
+    {
+      "name": "gmail-readonly",
+      "type": "custom",
+      "enabled": true,
+      "skillPath": "./skills/gmail-readonly",
+      "config": {
+        "credentialsPath": "~/.openclaw/credentials/google-oauth.json",
+        "tokenPath": "~/.openclaw/credentials/gmail-token.json",
+        "scopes": [
+          "https://www.googleapis.com/auth/gmail.readonly"
+        ],
+        "maxResults": 50,
+        "allowedOperations": ["read", "search", "list", "get"]
+      }
+    },
+    {
+      "name": "calendar-readonly",
+      "type": "custom",
+      "enabled": true,
+      "skillPath": "./skills/calendar-readonly",
+      "config": {
+        "credentialsPath": "~/.openclaw/credentials/google-oauth.json",
+        "tokenPath": "~/.openclaw/credentials/calendar-token.json",
+        "scopes": [
+          "https://www.googleapis.com/auth/calendar.events.readonly"
+        ],
+        "maxResults": 100,
+        "allowedOperations": ["read", "list", "get"]
+      }
+    },
+    {
+      "name": "instagram-basic",
+      "type": "custom",
+      "enabled": true,
+      "config": {
+        "accessTokenPath": "~/.openclaw/credentials/instagram-token.json",
+        "scopes": ["instagram_basic"],
+        "allowedOperations": ["read", "get"],
+        "apiVersion": "v12.0"
+      }
+    },
+    {
+      "name": "brave-search",
+      "type": "web-search",
+      "enabled": true,
+      "config": {
+        "apiKeyEnv": "BRAVE_API_KEY",
+        "maxResults": 10,
+        "safeSearch": "moderate"
+      }
+    }
+  ],
+
+  "skills": [
+    {
+      "name": "memory-search",
+      "path": "./skills/memory-search",
+      "enabled": true,
+      "description": "Search through past WhatsApp group conversations",
+      "config": {
+        "memoryPath": "~/.openclaw/memory",
+        "maxResults": 20,
+        "searchDepthDays": 90
+      }
+    }
+  ],
+
+  "hooks": {
+    "session-memory": {
+      "enabled": true,
+      "type": "context-retention",
+      "config": {
+        "memoryPath": "~/.openclaw/memory",
+        "retentionDays": 90,
+        "maxMemorySize": "100MB",
+        "indexMessages": true,
+        "enableSemanticSearch": true
+      }
+    },
+    "security-validator": {
+      "enabled": true,
+      "type": "pre-execution",
+      "config": {
+        "blockedOperations": ["write", "send", "post", "delete", "create", "update", "modify"],
+        "allowedDomains": ["gmail.readonly", "calendar.readonly"],
+        "logViolations": true,
+        "violationLogPath": "~/.openclaw/logs/security-violations.log"
+      }
+    }
+  },
+
+  "security": {
+    "enableSandbox": true,
+    "readOnlyMode": true,
+    "allowedFileSystemPaths": [
+      "~/.openclaw/memory",
+      "~/.openclaw/logs"
+    ],
+    "blockedFileSystemPaths": [
+      "~/.openclaw/credentials"
+    ],
+    "requireExplicitConsent": true,
+    "auditLog": {
+      "enabled": true,
+      "path": "~/.openclaw/logs/audit.log",
+      "logLevel": "info"
+    }
+  },
+
+  "logging": {
+    "level": "info",
+    "outputPath": "~/.openclaw/logs/openclaw.log",
+    "maxFileSize": "10MB",
+    "maxFiles": 5,
+    "format": "json"
+  },
+
+  "rateLimit": {
+    "enabled": true,
+    "maxRequestsPerMinute": 30,
+    "maxRequestsPerHour": 500
+  }
+}

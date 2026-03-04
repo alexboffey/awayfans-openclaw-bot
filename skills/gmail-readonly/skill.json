@@ -1,0 +1,87 @@
+{
+  "name": "gmail-readonly",
+  "version": "1.0.0",
+  "description": "Read-only access to Gmail - can search and read emails, but CANNOT send or delete",
+  "author": "OpenClaw Bot",
+  "type": "custom",
+  "category": "email",
+  "allowedOperations": [
+    "read",
+    "get",
+    "list",
+    "search",
+    "fetch"
+  ],
+  "blockedOperations": [
+    "send",
+    "delete",
+    "modify",
+    "update",
+    "create",
+    "trash",
+    "archive",
+    "mark",
+    "label"
+  ],
+  "requiredScopes": [
+    "https://www.googleapis.com/auth/gmail.readonly"
+  ],
+  "inputs": [
+    {
+      "name": "operation",
+      "type": "string",
+      "required": true,
+      "enum": ["list", "get", "search"],
+      "description": "Operation to perform"
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "required": false,
+      "description": "Gmail search query (e.g., 'from:user@example.com')"
+    },
+    {
+      "name": "messageId",
+      "type": "string",
+      "required": false,
+      "description": "Specific message ID to retrieve"
+    },
+    {
+      "name": "maxResults",
+      "type": "number",
+      "required": false,
+      "default": 50,
+      "description": "Maximum number of results"
+    },
+    {
+      "name": "includeSpam",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Include spam folder in search"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "messages",
+      "type": "array",
+      "description": "Array of email messages"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "description": "Number of messages returned"
+    }
+  ],
+  "permissions": {
+    "fileSystemRead": ["~/.openclaw/credentials/gmail-token.json"],
+    "fileSystemWrite": ["~/.openclaw/credentials/gmail-token.json"],
+    "networkAccess": ["https://gmail.googleapis.com"],
+    "apiAccess": ["gmail.readonly"]
+  },
+  "security": {
+    "readOnlyMode": true,
+    "validateScopes": true,
+    "logAllOperations": true
+  }
+}

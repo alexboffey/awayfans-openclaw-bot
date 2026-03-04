@@ -1,0 +1,54 @@
+{
+  "name": "awayfans-openclaw-bot",
+  "version": "1.0.0",
+  "description": "OpenClaw WhatsApp AI Gateway with read-only Google integrations (Gmail, Calendar) and web search capabilities",
+  "main": "index.js",
+  "scripts": {
+    "start": "openclaw start",
+    "stop": "openclaw stop",
+    "restart": "openclaw restart",
+    "status": "openclaw status",
+    "verify-security": "node scripts/verify-security.js",
+    "setup-oauth": "./scripts/setup-google-oauth.sh",
+    "install-deps": "./scripts/install.sh",
+    "logs": "tail -f ~/.openclaw/logs/openclaw.log",
+    "logs:audit": "tail -f ~/.openclaw/logs/audit.log",
+    "logs:security": "cat ~/.openclaw/logs/security-violations.log",
+    "test:gmail": "openclaw integrations test gmail-readonly",
+    "test:calendar": "openclaw integrations test calendar-readonly",
+    "test:memory": "openclaw test skill memory-search"
+  },
+  "keywords": [
+    "openclaw",
+    "whatsapp",
+    "ai",
+    "gateway",
+    "claude",
+    "gmail",
+    "calendar",
+    "read-only",
+    "chatbot"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "googleapis": "^134.0.0",
+    "dotenv": "^16.4.5",
+    "sqlite3": "^5.1.7",
+    "axios": "^1.6.7"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/awayfans-openclaw-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/awayfans-openclaw-bot/issues"
+  }
+}
